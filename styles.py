@@ -1,16 +1,20 @@
-TITLE_FONT = ("Helvetica", 24, "bold")
-HEADER_FONT = ("Helvetica", 16, "bold")
-BODY_FONT = ("Helvetica", 12)
-SMALL_FONT = ("Helvetica", 10)
+# CustomTkinter Theme Hints
+# note: CustomTkinter uses its own internal theme system ("blue", "green", "dark-blue").
+# We will generally rely on that, but clear definitions here help with non-native widgets (like Treeview).
 
+# Fonts
+# CTk fonts are tuples or CTkFont objects. 
+TITLE_FONT = ("Roboto Medium", 24)
+HEADER_FONT = ("Roboto Medium", 16)
+BODY_FONT = ("Roboto", 12)
+SMALL_FONT = ("Roboto", 10)
+
+# We can still keep hex codes for Treeview styling which doesn't auto-theme
 COLORS = {
-    "primary": "#E3F2FD",      # Light Blue (Background)
+    "primary": "#E3F2FD",      # Light Blue (Background) - Kept for reference/Treeview
     "secondary": "#FFFFFF",    # White (Cards/Panels)
-    "accent": "#0277BD",       # Deep Blue (Buttons/Highlights)
-    "text": "#37474F",         # Dark Gray (Main Text)
-    "text_light": "#78909C",   # Light Gray (Subtitles)
-    "success": "#4CAF50",      # Green
-    "danger": "#EF5350",       # Red
-    "warning": "#FFCA28",      # Amber
-    "border": "#B0BEC5"        # Blue Gray
+    "accent": "#1F6AA5",       # CTk Blue approximate
+    "text": "#37474F",         # Dark Gray
+    "danger": "#EF5350",       
+    "success": "#4CAF50"
 }

@@ -1,19 +1,24 @@
+import customtkinter as ctk
 import tkinter as tk
-from tkinter import ttk
-from styles import COLORS, BODY_FONT as FONT
 from ui.login_screen import LoginScreen 
 from ui.dashboard_screen import DashboardScreen
 
-class HospitalApp(tk.Tk):
+# Configuration
+ctk.set_appearance_mode("System")  # Modes: "System" (standard), "Dark", "Light"
+ctk.set_default_color_theme("blue")  # Themes: "blue" (standard), "green", "dark-blue"
+
+class HospitalApp(ctk.CTk):
     def __init__(self):
         super().__init__()
 
         self.title("Hospital Management System")
         self.geometry("1100x700")
-        self.configure(bg=COLORS["primary"])
         
-        # Container to stack frames
-        self.container = tk.Frame(self, bg=COLORS["primary"])
+        # Configure grid for resizing
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_columnconfigure(0, weight=1)
+
+        self.container = ctk.CTkFrame(self)
         self.container.pack(side="top", fill="both", expand=True)
         self.container.grid_rowconfigure(0, weight=1)
         self.container.grid_columnconfigure(0, weight=1)
@@ -37,7 +42,6 @@ class HospitalApp(tk.Tk):
             
     def show_view(self, view_name):
         '''Proxy to switch views within Dashboard'''
-        # Ensure we are on Dashboard
         self.show_frame("DashboardScreen")
         dashboard = self.frames.get("DashboardScreen")
         if dashboard:
